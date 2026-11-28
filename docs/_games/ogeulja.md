@@ -1,0 +1,40 @@
+---
+layout: game
+title: "오글자문제"
+---
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;900&display=swap">
+<style type="text/css">
+  #ogeulja{--paper:#f4f7fb;--grid:#7f9fc9;--ink:#17203a;--soft:#5b6a8c;--ok:#2f7d5b;--bad:#c2410c;--cell:min(16vw,92px);
+    box-sizing:border-box;max-width:640px;margin:0 auto;padding:28px 16px 36px;text-align:center;
+    background:var(--paper);color:var(--ink);border-radius:10px;font-family:"Noto Serif KR",serif}
+  @media (prefers-color-scheme: dark){
+    #ogeulja{--paper:#141b2e;--grid:#4a6590;--ink:#e8eefc;--soft:#9aa9cb;--ok:#5fc59a;--bad:#ff8a5c}
+  }
+  #ogeulja *{box-sizing:border-box}
+  #ogeulja button,#ogeulja input{font:inherit;color:inherit}
+  #ogeulja button{background:none;border:2px solid var(--ink);border-radius:6px;padding:.5em 1.1em;cursor:pointer}
+  #ogeulja button:hover{background:var(--ink);color:var(--paper)}
+  #ogeulja button:disabled{opacity:.35;cursor:default}
+  #ogeulja button:disabled:hover{background:none;color:inherit}
+  #ogeulja :focus-visible{outline:3px solid var(--grid);outline-offset:2px}
+  #ogeulja .row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+  #ogeulja .small{font-size:.85rem;color:var(--soft);margin:0}
+  #ogeulja .cells{display:flex;justify-content:center;margin:28px 0 24px}
+  #ogeulja .cell{width:var(--cell);height:var(--cell);border:2px solid var(--grid);margin-left:-2px;display:flex;align-items:center;justify-content:center;font-size:calc(var(--cell)*.58);font-weight:900;background:linear-gradient(var(--grid),var(--grid)) center/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) center/100% 1px no-repeat}
+  #ogeulja .cell span{background:var(--paper);padding:0 .05em;line-height:1}
+  #ogeulja .cells.ok .cell{border-color:var(--ok)}
+  #ogeulja .cells.shake{animation:ogeulja-shake .35s}
+  @keyframes ogeulja-shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  @media (prefers-reduced-motion: reduce){#ogeulja .cells.shake{animation:none}#ogeulja .cells.shake .cell{border-color:var(--bad)}}
+  #ogeulja input{width:min(88%,420px);font-size:1.5rem;text-align:center;padding:.4em;background:transparent;border:0;border-bottom:3px solid var(--ink);border-radius:0}
+  #ogeulja input:focus{outline:none;border-bottom-color:var(--grid)}
+  #ogeulja .hint{min-height:1.6em;margin-top:18px}
+  #ogeulja .map{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:20px}
+  #ogeulja .lv{height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:1.5rem;font-weight:900}
+  #ogeulja .lv small{font-size:.7rem;font-weight:500;color:var(--soft)}
+  #ogeulja .lv.done{border-color:var(--ok);color:var(--ok)}
+  #ogeulja .lv.locked{border-style:dashed;border-color:var(--grid);color:var(--soft);cursor:not-allowed}
+  #ogeulja .lv.locked:hover{background:none;color:var(--soft)}
+</style>
+<div id="ogeulja"><div id="ogeulja-app"></div></div>
+<script src="../assets/js/ogeulja.js"></script>
