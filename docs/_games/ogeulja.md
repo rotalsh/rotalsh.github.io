@@ -18,14 +18,9 @@ title: "오글자문제"
   #ogeulja button:disabled:hover{background:none;color:inherit}
   #ogeulja :focus-visible{outline:3px solid var(--grid);outline-offset:2px}
   #ogeulja .row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0}
-  #ogeulja .small{font-size:.85rem;color:var(--soft);margin:0}
-  #ogeulja .cells{display:flex;justify-content:center;margin:28px 0 24px}
-  #ogeulja .cell{width:var(--cell);height:var(--cell);border:2px solid var(--grid);margin-left:-2px;display:flex;align-items:center;justify-content:center;font-size:calc(var(--cell)*.58);font-weight:900;background:linear-gradient(var(--grid),var(--grid)) center/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) center/100% 1px no-repeat}
-  #ogeulja .cell span{background:var(--paper);padding:0 .05em;line-height:1}
-  #ogeulja .cells.ok .cell{border-color:var(--ok)}
   #ogeulja .cells.shake{animation:ogeulja-shake .35s}
   @keyframes ogeulja-shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-  @media (prefers-reduced-motion: reduce){#ogeulja .cells.shake{animation:none}#ogeulja .cells.shake .cell{border-color:var(--bad)}}
+  @media (prefers-reduced-motion: reduce){#ogeulja .cells.shake{animation:none}#ogeulja .cells.shake .cell{color:var(--bad)}}
   #ogeulja input{width:min(88%,420px);font-size:1.5rem;text-align:center;padding:.4em;background:transparent;border:0;border-bottom:3px solid var(--ink);border-radius:0}
   #ogeulja input:focus{outline:none;border-bottom-color:var(--grid)}
   #ogeulja .hint{min-height:1.6em;margin-top:18px}
@@ -35,6 +30,12 @@ title: "오글자문제"
   #ogeulja .lv.done{border-color:var(--ok);color:var(--ok)}
   #ogeulja .lv.locked{border-style:dashed;border-color:var(--grid);color:var(--soft);cursor:not-allowed}
   #ogeulja .lv.locked:hover{background:none;color:var(--soft)}
+  #ogeulja .cells{flex-wrap:nowrap}
+  #ogeulja .cell{flex:0 0 auto;--cell:min(92px,17cqw)}
+  #ogeulja .lv small,#ogeulja .small,#ogeulja .hint{white-space:nowrap}
+  #ogeulja{container-type:inline-size}
+  #ogeulja .cells{margin:28px 0 24px;font-size:min(15cqw,4rem);font-weight:900;line-height:1.2;white-space:nowrap}
+  #ogeulja .cells.ok{color:var(--ok)}
 </style>
 <div id="ogeulja"><div id="ogeulja-app"></div></div>
 <script src="../assets/js/ogeulja.js"></script>

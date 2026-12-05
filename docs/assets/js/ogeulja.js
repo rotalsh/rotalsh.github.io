@@ -42,33 +42,33 @@ const LEVELS = [
 
   function showMap() {
     app.innerHTML = `
-      <p class="small">${doneCount()} / ${puzzles.length} 해결</p>
+      <p class="small">${doneCount()} / ${puzzles.length} 해결한문제</p>
       <div class="map">${puzzles.map((p, i) => {
         const locked = isLocked(p), d = done.has(p.q);
         return `<button class="lv ${d ? "done" : ""} ${locked ? "locked" : ""}" data-i="${i}" ${locked ? "aria-disabled=true" : ""}>
-          ${i + 1}<small>${locked ? `${p.need}문제 필요` : d ? "완료" : ""}</small></button>`;
+          ${i + 1}<small>${locked ? `필요정답수: ${p.need}` : d ? "완료된문제" : ""}</small></button>`;
       }).join("")}</div>
-      <div class="row"><button id="og-reset" class="small">기록 지우기</button></div>`;
+      <div class="row"><button id="og-reset" class="small">기록지우기</button></div>`;
     app.querySelectorAll(".lv").forEach(b => b.onclick = () => {
       const p = puzzles[+b.dataset.i];
       if (!isLocked(p)) showLevel(+b.dataset.i);
     });
     document.getElementById("og-reset").onclick = () => {
-      if (confirm("모든 기록을 지울까요?")) { done = new Set(); save(); showMap(); }
+      if (confirm("다지울까요?")) { done = new Set(); save(); showMap(); }
     };
   }
 
   function showLevel(i) {
     const p = puzzles[i];
     app.innerHTML = `
-      <p class="small">${i + 1}번 문제${done.has(p.q) ? " · 완료" : ""}</p>
-      <div class="cells" id="og-cells">${[...p.q].map(c => `<div class="cell"><span>${c}</span></div>`).join("")}</div>
+      <p class="small">${done.has(p.q) ? "완료한문제:" : ""} ${i + 1}</p>
+      <div class="cells" id="og-cells">${p.q}</div>
       <input id="og-ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="정답">
-      <div class="row"><button id="og-go">확인</button><button id="og-hintbtn" ${p.hint ? "" : "hidden"}>힌트</button><button id="og-back">목록</button></div>
+      <div class="row"><button id="og-back">레벨맵으로</button></div>
       <div class="hint small" id="og-hint" aria-live="polite"></div>
       <div class="row">
-        <button id="og-prev" ${i > 0 ? "" : "disabled"}>이전</button>
-        <button id="og-next" ${i < puzzles.length - 1 && !isLocked(puzzles[i + 1]) ? "" : "disabled"}>다음</button>
+        <button id="og-prev" ${i > 0 ? "" : "disabled"}>이전문제로</button>
+        <button id="og-next" ${i < puzzles.length - 1 && !isLocked(puzzles[i + 1]) ? "" : "disabled"}>다음문제로</button>
       </div>`;
     const input = document.getElementById("og-ans");
     const cells = document.getElementById("og-cells");
@@ -90,8 +90,6 @@ const LEVELS = [
     };
     // 한글 입력기 조합 중 Enter는 무시 (두 번 실행 방지)
     input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) submit(); });
-    document.getElementById("og-go").onclick = submit;
-    document.getElementById("og-hintbtn").onclick = () => { document.getElementById("og-hint").textContent = p.hint; };
     document.getElementById("og-back").onclick = showMap;
     document.getElementById("og-prev").onclick = () => i > 0 && showLevel(i - 1);
     document.getElementById("og-next").onclick = () => showLevel(i + 1);
