@@ -36,6 +36,7 @@ title: "오글자문제"
   #ogeulja{container-type:inline-size}
   #ogeulja .cells{margin:28px 0 24px;font-size:min(15cqw,4rem);font-weight:900;line-height:1.2;white-space:nowrap}
   #ogeulja .cells.ok{color:var(--ok)}
+  #ogeulja .top{display:flex;justify-content:space-between;align-items:center}
 </style>
 <div id="ogeulja"><div id="ogeulja-app"></div></div>
 <script src="../assets/js/ogeulja.js"></script>

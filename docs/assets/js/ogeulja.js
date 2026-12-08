@@ -56,7 +56,7 @@ const LEVELS = [
 
   { gate: 19 },
 
-  { q: "개발자이름", a: ["석재환", "Jaehwan Seok"] },
+  { q: "개발자이름", a: ["석재환", "Jaehwan Seok", "rotalsh"] },
   { q: "첫번째레벨", a: ["안녕이라써"] },
   { q: "이게임링크", a: ["https://rotalsh.github.io/games/ogeulja.html", "rotalsh.github.io/games/ogeulja.html"] },
   { q: "마지막레벨", a: ["마지막레벨"] },
@@ -114,10 +114,10 @@ const LEVELS = [
   function showLevel(i) {
     const p = puzzles[i];
     app.innerHTML = `
-      <p class="small">${done.has(p.q) ? "완료한문제:" : ""} ${i + 1}</p>
+      <p class="small top"><span>${done.has(p.q) ? "완료한문제:" : ""} ${i + 1}</span><button id="og-back">레벨맵으로</button></p>
       <div class="cells" id="og-cells">${p.q}</div>
       <input id="og-ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="정답">
-      <div class="row"><button id="og-back">레벨맵으로</button></div>
+      <div class="row"><button id="og-go">정답을확인</button></div>
       <div class="hint small" id="og-hint" aria-live="polite"></div>
       <div class="row">
         <button id="og-prev" ${i > 0 ? "" : "disabled"}>이전문제로</button>
@@ -143,6 +143,7 @@ const LEVELS = [
     };
     // 한글 입력기 조합 중 Enter는 무시 (두 번 실행 방지)
     input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) submit(); });
+    document.getElementById("og-go").onclick = submit;
     document.getElementById("og-back").onclick = showMap;
     document.getElementById("og-prev").onclick = () => i > 0 && showLevel(i - 1);
     document.getElementById("og-next").onclick = () => showLevel(i + 1);
