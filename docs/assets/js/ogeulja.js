@@ -92,7 +92,7 @@ const LEVELS = [
   const doneCount = () => puzzles.filter(p => done.has(p.q)).length;
   const isLocked = p => doneCount() < p.need;
 
-    function showMap() {
+      function showMap() {
     // section 번호별로 묶기 (한 section = 한 줄)
     const rows = [];
     puzzles.forEach((p, i) => { (rows[p.section] = rows[p.section] || []).push([p, i]); });
@@ -108,15 +108,32 @@ const LEVELS = [
         return `<button class="lv ${d ? "done" : ""} ${locked ? "locked" : ""}" data-i="${i}" ${locked ? "aria-disabled=true" : ""}>
           ${i + 1}<small>${locked ? `필요정답수: ${p.need}` : d ? "완료된문제" : ""}</small></button>`;
       }).join("")}</div>` : "").join("")}
-      <div class="row"><button id="og-reset" class="small">기록지우기</button></div>`;
+      <div class="row"><button id="og-rules">플레이방법</button><button id="og-reset" class="small">기록지우기</button></div>`;
 
     app.querySelectorAll(".lv").forEach(b => b.onclick = () => {
       const p = puzzles[+b.dataset.i];
       if (!isLocked(p)) showLevel(+b.dataset.i);
     });
+    document.getElementById("og-rules").onclick = showRules;
     document.getElementById("og-reset").onclick = () => {
       if (confirm("다지울까요?")) { done = new Set(); save(); showMap(); }
     };
+  }
+
+    function showRules() {
+    app.innerHTML = `
+      <p class="small top"><span></span><button id="og-back">레벨맵으로</button></p>
+      <div class="rules">
+        <h2>플레이방법</h2>
+        <ul>
+          <li>문제를읽고</li>
+          <li>정답을추론</li>
+          <li>다양한힌트</li>
+          <li>숫자나언어</li>
+          <li>문제오글자 정답길이는 모든거다됨</li>
+        </ul>
+      </div>`;
+    document.getElementById("og-back").onclick = showMap;
   }
 
   function showLevel(i) {

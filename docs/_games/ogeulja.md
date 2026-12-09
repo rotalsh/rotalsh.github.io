@@ -37,6 +37,10 @@ title: "오글자문제"
   #ogeulja .cells{margin:28px 0 24px;font-size:min(15cqw,4rem);font-weight:900;line-height:1.2;white-space:nowrap}
   #ogeulja .cells.ok{color:var(--ok)}
   #ogeulja .top{display:flex;justify-content:space-between;align-items:center}
+  #ogeulja .rules{max-width:460px;margin:24px auto 8px;text-align:left;line-height:1.8}
+  #ogeulja .rules h2{font-size:1.2rem;text-align:center;margin:0 0 12px}
+  #ogeulja .rules ol{padding-left:1.4em;margin:0 0 16px}
+  #ogeulja .rules li{margin-bottom:6px}
 </style>
 <div id="ogeulja"><div id="ogeulja-app"></div></div>
 <script src="../assets/js/ogeulja.js"></script>
